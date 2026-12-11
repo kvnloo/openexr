@@ -181,8 +181,11 @@ static exr_result_t
 scratch_seq_skip (struct _internal_exr_seq_scratch* scr, int32_t sz)
 {
     uint64_t     nCopied = 0;
-    uint64_t     notdone = (uint64_t) sz;
-    exr_result_t rv      = -1;
+    uint64_t     notdone;
+    exr_result_t rv = -1;
+
+    if (sz <= 0) return EXR_ERR_SUCCESS;
+    notdone = (uint64_t) sz;
 
     while (notdone > 0)
     {

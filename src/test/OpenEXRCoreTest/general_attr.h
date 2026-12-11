@@ -15,6 +15,7 @@ void testAttrPreview (const std::string& tempdir);
 void testAttrOpaque (const std::string& tempdir);
 void testAttrBytes (const std::string& tempdir);
 void testAttrHandler (const std::string& tempdir);
+void testAttrChlistNegativeSkip (const std::string& tempdir);
 
 void testAttrLists (const std::string& tempdir);
 

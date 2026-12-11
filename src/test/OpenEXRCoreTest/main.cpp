@@ -174,6 +174,7 @@ main (int argc, char* argv[])
     TEST (testAttrOpaque, "gen_attr");
     TEST (testAttrBytes, "gen_attr");
     TEST (testAttrHandler, "gen_attr");
+    TEST (testAttrChlistNegativeSkip, "gen_attr");
     TEST (testAttrLists, "gen_attr");
 
     TEST (testColorInteropChromaticities, "color_metadata");

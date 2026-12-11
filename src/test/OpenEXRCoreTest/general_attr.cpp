@@ -1133,6 +1133,31 @@ testAttrBytes (const std::string& tempdir)
     exr_finish (&f);
 }
 
+void
+testAttrChlistNegativeSkip (const std::string& tempdir)
+{
+    // A chlist declared 3 bytes long whose channel name needs 4 leaves a
+    // negative remainder; skipping it must not consume the rest of the file.
+    static const uint8_t hdr[] = {
+        0x76, 0x2f, 0x31, 0x01, 0x02, 0x00, 0x00, 0x00, 0x63, 0x68, 0x61,
+        0x6e, 0x6e, 0x65, 0x6c, 0x73, 0x00, 0x63, 0x68, 0x6c, 0x69, 0x73,
+        0x74, 0x00, 0x03, 0x00, 0x00, 0x00, 0x61, 0x62, 0x63, 0x00, 0x00};
+    std::string fn = tempdir + "/negative_skip.exr";
+    FILE*       fp = fopen (fn.c_str (), "wb");
+    EXRCORE_TEST (fp != NULL);
+    EXRCORE_TEST (fwrite (hdr, 1, sizeof (hdr), fp) == sizeof (hdr));
+    for (int i = 0; i < 256; ++i)
+        EXRCORE_TEST (fputc (0, fp) == 0);
+    fclose (fp);
+
+    exr_context_t             f     = NULL;
+    exr_context_initializer_t cinit = EXR_DEFAULT_CONTEXT_INITIALIZER;
+    exr_result_t              rv    = exr_start_read (&f, fn.c_str (), &cinit);
+    if (f) exr_finish (&f);
+    remove (fn.c_str ());
+    EXRCORE_TEST (rv == EXR_ERR_MISSING_REQ_ATTR);
+}
+
 int s_unpack_fail = 0;
 static exr_result_t
 test_unpack (exr_context_t, const void*, int32_t, int32_t* ns, void** ptr)
