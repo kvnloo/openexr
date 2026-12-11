@@ -13,6 +13,7 @@
 #include "internal_util.h"
 #include "internal_xdr.h"
 
+#include <inttypes.h>
 #include <limits.h>
 #include <math.h>
 #include <stdlib.h>
@@ -721,7 +722,7 @@ extract_attr_tiledesc (
         return ctxt->print_error (
             ctxt,
             EXR_ERR_ATTR_SIZE_MISMATCH,
-            "Attribute '%s': Invalid size %d (exp '%s' size %d)",
+            "Attribute '%s': Invalid size %d (exp '%s' size %" PRId32 ")",
             aname,
             attrsz,
             tname,
@@ -780,7 +781,7 @@ extract_attr_bytes(
         return ctxt->print_error (
             ctxt,
             EXR_ERR_ATTR_SIZE_MISMATCH,
-            "Attribute '%s': Invalid size %d (exp '%s' size >= %ld)",
+            "Attribute '%s': Invalid size %d (exp '%s' size >= %zu)",
             aname,
             attrsz,
             tname,
